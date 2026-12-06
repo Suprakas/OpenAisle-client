@@ -4,6 +4,7 @@ import { Input, Select, Textarea } from '@/components/ui/FormField';
 import Modal from '@/components/ui/Modal';
 import { Alert } from '@/components/ui/States';
 import { CATEGORIES } from '@/constants/catalog';
+import ImageUploadField from './ImageUploadField';
 
 const EMPTY = {
   title: '',
@@ -40,8 +41,9 @@ function validate(form) {
   if (form.stock === '' || !Number.isInteger(Number(form.stock)) || Number(form.stock) < 0) {
     errors.stock = 'Enter a whole number, 0 or more';
   }
-  if (form.image && !/^https?:\/\//.test(form.image))
-    errors.image = 'Enter a full URL starting with https://';
+  if (form.image && !/^(https?:\/\/|\/images\/)/i.test(form.image)) {
+    errors.image = 'Use a full https:// URL or a path starting with /images/';
+  }
   if (form.image && !form.alt.trim()) errors.alt = 'Describe the image for screen-reader users';
   return errors;
 }
@@ -131,11 +133,18 @@ const ProductFormModal = ({ product, isOpen, onClose, onSubmit }) => {
             inputMode="numeric"
             {...field('stock')}
           />
+          <ImageUploadField
+            value={form.image}
+            error={errors.image}
+            onChange={(image) => {
+              setForm((f) => ({ ...f, image }));
+              setErrors(({ image: _removed, ...rest }) => rest);
+            }}
+          />
           <Input
-            label="Image URL"
-            type="url"
-            placeholder="https://…"
-            hint="Optional. Leave empty for a placeholder"
+            label="…or image URL / path"
+            hint="Optional. https://… or /images/products/file.webp"
+            className="sm:col-span-2"
             {...field('image')}
           />
           <Input

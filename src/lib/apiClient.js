@@ -34,7 +34,9 @@ const toQuery = (params = {}) => {
 async function request(method, path, { params, body, signal } = {}) {
   const token = storage.get(STORAGE_KEYS.token);
   const headers = { Accept: 'application/json' };
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  // FormData (file uploads): the browser sets the multipart Content-Type and boundary itself
+  const isFormData = body instanceof FormData;
+  if (body !== undefined && !isFormData) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let response;
@@ -42,7 +44,7 @@ async function request(method, path, { params, body, signal } = {}) {
     response = await fetch(`${BASE_URL}/api${path}${toQuery(params)}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body === undefined || isFormData ? body : JSON.stringify(body),
       signal,
     });
   } catch (error) {

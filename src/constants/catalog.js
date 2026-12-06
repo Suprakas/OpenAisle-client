@@ -1,10 +1,35 @@
-export const CATEGORIES = ['Headphones', 'Speakers', 'Accessories', 'Assistive tech'];
+export const CATEGORIES = [
+  'Headphones',
+  'Earbuds',
+  'Speakers',
+  'Soundbars',
+  'Smartwatches',
+  'Keyboards & mice',
+  'Chargers & power',
+  'Assistive tech',
+];
 
 export const CATEGORY_BLURBS = {
-  Headphones: 'Over-ear, in-ear, open-ear',
-  Speakers: 'Portable and home audio',
-  Accessories: 'Chargers, cables, stands',
-  'Assistive tech': 'Ergonomic keyboards and mice',
+  Headphones: 'Over-ear and on-ear',
+  Earbuds: 'True wireless and ANC',
+  Speakers: 'Portable Bluetooth audio',
+  Soundbars: 'TV and home theatre',
+  Smartwatches: 'Fitness and health tracking',
+  'Keyboards & mice': 'Work and gaming',
+  'Chargers & power': 'Power banks and fast chargers',
+  'Assistive tech': 'Ergonomic and adaptive devices',
+};
+
+// Icon shown on category cards and as the product image placeholder
+export const CATEGORY_ICONS = {
+  Headphones: 'headphones',
+  Earbuds: 'earbuds',
+  Speakers: 'speaker',
+  Soundbars: 'soundbar',
+  Smartwatches: 'watch',
+  'Keyboards & mice': 'keyboard',
+  'Chargers & power': 'battery',
+  'Assistive tech': 'access',
 };
 
 export const SORT_OPTIONS = [

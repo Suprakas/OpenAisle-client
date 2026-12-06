@@ -1,20 +1,15 @@
 import { Link } from 'react-router';
 import Button from '@/components/ui/Button';
+import HeroGallery from '@/components/ui/HeroGallery';
 import Icon from '@/components/ui/Icon';
-import { CATEGORIES, CATEGORY_BLURBS, FREE_DELIVERY_THRESHOLD } from '@/constants/catalog';
+import { CATEGORIES, CATEGORY_BLURBS, CATEGORY_ICONS, FREE_DELIVERY_THRESHOLD } from '@/constants/catalog';
 import A11yControls from '@/features/accessibility/A11yControls';
 import ProductGrid from '@/features/products/components/ProductGrid';
 import { productsApi } from '@/features/products/productsApi';
+import { HERO_SLIDES } from '@/constants/heroSlides';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useRequest } from '@/hooks/useRequest';
 import { formatPrice } from '@/lib/format';
-
-const CATEGORY_ICONS = {
-  Headphones: 'headphones',
-  Speakers: 'speaker',
-  Accessories: 'plug',
-  'Assistive tech': 'keyboard',
-};
 
 const TRUST = [
   { icon: 'truck', title: 'Free delivery', text: `On orders over ${formatPrice(FREE_DELIVERY_THRESHOLD)}` },
@@ -49,12 +44,7 @@ const HomePage = () => {
             </Button>
           </div>
         </div>
-        <div
-          className="bg-brand-50 text-brand-700 grid aspect-[4/3] place-items-center rounded-xl"
-          aria-hidden="true"
-        >
-          <Icon name="headphones" size={140} className="opacity-80" />
-        </div>
+        <HeroGallery slides={HERO_SLIDES} />
       </section>
 
       <ul className="-mt-8 grid gap-4 sm:grid-cols-3">

@@ -23,6 +23,8 @@ const PATHS = {
   close: <path d="M6 6l12 12M18 6 6 18" />,
   plus: <path d="M12 5v14M5 12h14" />,
   check: <path d="m5 12 5 5 9-10" />,
+  'chevron-left': <path d="m15 18-6-6 6-6" />,
+  'chevron-right': <path d="m9 18 6-6-6-6" />,
   headphones: (
     <>
       <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
@@ -48,6 +50,30 @@ const PATHS = {
     <>
       <rect x="2" y="6" width="20" height="12" rx="2" />
       <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
+    </>
+  ),
+  earbuds: (
+    <>
+      <path d="M7 4a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H6v6" />
+      <path d="M17 4a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3h1v6" />
+    </>
+  ),
+  soundbar: (
+    <>
+      <rect x="2" y="9" width="20" height="6" rx="2" />
+      <path d="M6 12h.01M10 12h.01M14 12h.01M18 12h.01" />
+    </>
+  ),
+  watch: (
+    <>
+      <rect x="6" y="6" width="12" height="12" rx="3" />
+      <path d="M9 6V2h6v4M9 18v4h6v-4M12 10v2l1.5 1.5" />
+    </>
+  ),
+  battery: (
+    <>
+      <rect x="2" y="7" width="17" height="10" rx="2" />
+      <path d="M22 11v2M10 9l-2 3h4l-2 3" />
     </>
   ),
   truck: (

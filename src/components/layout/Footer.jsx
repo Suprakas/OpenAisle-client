@@ -6,7 +6,8 @@ const Footer = () => (
       <div className="flex max-w-xs flex-col gap-2">
         <span className="font-display text-xl font-bold">OpenAisle</span>
         <p className="text-body text-sm">
-          Audio and tech that works for everyone. A portfolio project, not a real store.
+          Audio and tech that works for everyone. A portfolio demo, not a real store. Product names and brands
+          belong to their owners; no affiliation is implied.
         </p>
       </div>
       <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm sm:grid-cols-3">
