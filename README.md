@@ -4,7 +4,7 @@ An accessibility-first online store for headphones, speakers and assistive tech,
 
 Shoppers can browse, filter and search products, use a cart, check out in three steps and track their orders. Admins manage the catalogue. High-contrast mode, larger text and reduced motion are built in and saved to the user's account.
 
-**Live demo:** _add your Vercel link_ · **API:** [openaisle-api](https://github.com/webdev2026org/Automate-backend)
+**Live demo:** https://openaisle-client.vercel.app/ **API:** [openaisle-api] https://openaisle-server.onrender.com/
 
 Demo login: `shopper@openaisle.dev` / `Shopper@12345`
 
